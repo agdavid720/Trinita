@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Special Question ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:black;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+text-align:center;
+}
+
+/* starry sky */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+.container{
+z-index:2;
+background:rgba(0,0,0,0.5);
+padding:30px;
+border-radius:20px;
+max-width:400px;
+}
+
+h1{
+font-size:32px;
+}
+
+#message{
+font-size:20px;
+margin:15px 0;
+min-height:60px;
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:20px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yes{
+background:#ff2e63;
+color:white;
+}
+
+#no{
+background:#444;
+color:white;
+position:absolute;
+}
+
+#final{
+display:none;
+font-size:28px;
+margin-top:20px;
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* ring */
+
+.ring{
+font-size:60px;
+animation:ringpop 1s ease forwards;
+}
+
+@keyframes ringpop{
+0%{transform:scale(0);}
+100%{transform:scale(1.5);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hey My Cute Paapa Trinita 💖</h1>
+
+<div id="message"></div>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😢</button>
+
+<div id="final"></div>
+
+</div>
+
+<script>
+
+/* star background */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+}
+
+/* auto love message */
+
+const messages=[
+"I have smiled a lot since I started to see you...",
+"Every moment with you feels amazing",
+"You make me really happy",
+"So I'm gonna hope this works..."
+];
+
+let m=0;
+
+function showMessage(){
+
+if(m<messages.length){
+
+document.getElementById("message").innerHTML=messages[m];
+
+m++;
+
+setTimeout(showMessage,2000);
+}else{
+
+document.getElementById("message").innerHTML="Will you forgive me just this once?";
+
+}
+
+}
+
+showMessage();
+
+/* button behavior */
+
+let yesSize=1;
+
+const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-100);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+yesSize+=0.1;
+
+yesBtn.style.transform="scale("+yesSize+")";
+
+});
+
+/* yes clicked */
+
+yesBtn.onclick=function(){
+
+document.getElementById("final").style.display="block";
+
+document.getElementById("final").innerHTML=
+"<div class='ring'>🥹</div> I'm sorry for making you mad ❤️";
+
+/* heart celebration */
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
